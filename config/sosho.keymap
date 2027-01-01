@@ -18,6 +18,14 @@
             compatible = "zmk,behavior-encoder-mouse-scroll";
             #sensor-binding-cells = <2>;
         };
+
+        hold_only: hold_only {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "hold-preferred";
+            bindings = <&kp>, <&none>;
+        };
     };
 };
 
@@ -66,6 +74,11 @@
             bindings = <&mo 6>;
             key-positions = <42 43>;
             layers = <0>;
+        };
+
+        hold_csa {
+            bindings = <&hold_only LC(LS(LALT)) 0>;
+            key-positions = <10 11>;
         };
     };
 };
@@ -190,10 +203,10 @@
 
         default_layer {
             bindings = <
-&mt LALT ESC  &kp Q     &kp J  &kp D  &kp L        &kp P         &kp G        &kp U        &kp I  &kp O      &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
-&lt 2 TAB     &kp Y     &kp S  &kp T  &kp R        &kp H         &kp K        &kp N        &kp E  &kp A      &lt 1 F7               &lt 1 F10
-&kp LSHFT     &kp W     &kp Z  &kp X  &kp C        &kp V         &kp B        &kp M        &kp F  &kp MINUS  &kp UP_ARROW           &kp DOWN_ARROW
-&kp LCTRL     &kp LWIN                &lt 3 COMMA  &lt 3 PERIOD  &lt 3 SPACE  &lt 3 ENTER                    &kp LEFT_ARROW         &kp RIGHT_ARROW
+&mt LALT ESC  &kp Q     &kp J  &kp D  &kp L        &kp P         &kp G        &kp U        &kp I  &kp O      &kp BSPC        &kp DEL
+&lt 2 TAB     &kp Y     &kp S  &kp T  &kp R        &kp H         &kp K        &kp N        &kp E  &kp A      &lt 1 F7        &lt 1 F10
+&kp LSHFT     &kp W     &kp Z  &kp X  &kp C        &kp V         &kp B        &kp M        &kp F  &kp MINUS  &kp UP_ARROW    &kp DOWN_ARROW
+&kp LCTRL     &kp LWIN                &lt 3 COMMA  &lt 3 PERIOD  &lt 3 SPACE  &lt 3 ENTER                    &kp LEFT_ARROW  &kp RIGHT_ARROW
             >;
 
             sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;
@@ -201,10 +214,10 @@
 
         layer_1 {
             bindings = <
-&kp LALT   &kp LEFT_BRACE      &kp LS(NUMBER_3)  &kp LS(NUMBER_4)  &kp LS(NUMBER_6)  &kp LS(N5)               &macro_6dot          &kp RIGHT_BRACE      &kp BACKSLASH      &kp LS(N7)               &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
-&to 0      &kp LS(NUMBER_1)    &kp LS(SLASH)     &kp LS(EQUAL)     &kp EQUAL         &kp LS(INTERNATIONAL_3)  &none                &kp LS(N8)           &kp LS(N9)         &kp LS(NUMBER_2)         &kp F7                 &kp F10
-&kp LSHFT  &kp LS(LEFT_BRACE)  &kp LS(SEMI)      &kp LS(APOS)      &kp MINUS         &kp SLASH                &kp INTERNATIONAL_1  &kp LS(RIGHT_BRACE)  &kp LS(BACKSLASH)  &kp LS(INTERNATIONAL_1)  &kp LS(SEMI)           &kp MINUS
-&kp LCTRL  &kp LWIN                                                &kp SEMI          &kp APOS                 &kp SPACE            &kp ENTER                                                        &kp LS(APOS)           &kp SLASH
+&kp LALT   &kp LEFT_BRACE      &kp LS(NUMBER_3)  &kp LS(NUMBER_4)  &kp LS(NUMBER_6)  &kp LS(N5)               &macro_6dot          &kp RIGHT_BRACE      &kp BACKSLASH      &kp LS(N7)               &kp BSPC        &kp DEL
+&to 0      &kp LS(NUMBER_1)    &kp LS(SLASH)     &kp LS(EQUAL)     &kp EQUAL         &kp LS(INTERNATIONAL_3)  &none                &kp LS(N8)           &kp LS(N9)         &kp LS(NUMBER_2)         &kp F7          &kp F10
+&kp LSHFT  &kp LS(LEFT_BRACE)  &kp LS(SEMI)      &kp LS(APOS)      &kp MINUS         &kp SLASH                &kp INTERNATIONAL_1  &kp LS(RIGHT_BRACE)  &kp LS(BACKSLASH)  &kp LS(INTERNATIONAL_1)  &kp LS(SEMI)    &kp MINUS
+&kp LCTRL  &kp LWIN                                                &kp SEMI          &kp APOS                 &kp SPACE            &kp ENTER                                                        &kp LS(APOS)    &kp SLASH
             >;
 
             sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;
@@ -212,10 +225,10 @@
 
         layer_2 {
             bindings = <
-&kp LALT   &none      &kp N7  &kp N8  &kp N9     &none       &kp KP_NUM               &kp KP_N7  &kp KP_N8  &kp KP_N9  &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
-&to 0      &kp LC(A)  &kp N4  &kp N5  &kp N6     &none       &kp LS(INTERNATIONAL_1)  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp F7                 &kp F10
-&kp LSHFT  &kp N0     &kp N1  &kp N2  &kp N3     &none       &kp KP_N0                &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp LS(SEMI)           &kp MINUS
-&kp LCTRL  &kp LWIN                   &kp COMMA  &kp PERIOD  &kp SPACE                &kp ENTER                        &kp LS(APOS)           &kp SLASH
+&kp LALT   &none      &kp N7  &kp N8  &kp N9     &none       &kp KP_NUM               &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp BSPC        &kp DEL
+&to 0      &kp LC(A)  &kp N4  &kp N5  &kp N6     &none       &kp LS(INTERNATIONAL_1)  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp F7          &kp F10
+&kp LSHFT  &kp N0     &kp N1  &kp N2  &kp N3     &none       &kp KP_N0                &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp LS(SEMI)    &kp MINUS
+&kp LCTRL  &kp LWIN                   &kp COMMA  &kp PERIOD  &kp SPACE                &kp ENTER                        &kp LS(APOS)    &kp SLASH
             >;
 
             sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;

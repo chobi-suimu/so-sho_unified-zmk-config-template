@@ -1,4 +1,5 @@
 #include "sosho_L.dtsi"
+#include <input/processors.dtsi>
 
 &spi0 { status = "okay"; };
 &glidepoint {
@@ -8,4 +9,8 @@
 &glidepoint_split {
     status = "okay";
     device = <&glidepoint>;
+};
+&glidepoint_listener {
+    status = "okay";
+	input-processors = <&zip_xy_scaler 2 1>;
 };
